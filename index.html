@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نظام حجز مواعيد مناقشة المشاريع النهائية">
+  <title>نظام حجز مواعيد المناقشة</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">▦</div>
+    <div>
+      <h1>مناقشة المشاريع النهائية</h1>
+      <p>نظام حجز مواعيد مناقشة المشاريع</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="steps" aria-label="مراحل الحجز">
+      <div class="step active" data-step-indicator="1"><span>1</span> المساق</div>
+      <div class="step" data-step-indicator="2"><span>2</span> المحاضر</div>
+      <div class="step" data-step-indicator="3"><span>3</span> اليوم</div>
+      <div class="step" data-step-indicator="4"><span>4</span> الموعد</div>
+    </nav>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow" id="stage-number">المرحلة الأولى</p>
+          <h2 id="stage-title">اختر المساق</h2>
+          <p class="muted" id="stage-description">اختر المساق الذي ترغب في مناقشة مشروعك ضمنه.</p>
+        </div>
+      </div>
+
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+
+      <section id="course-stage" class="stage-content">
+        <div id="courses-list" class="card-grid"></div>
+      </section>
+
+      <section id="lecturer-stage" class="stage-content hidden">
+        <div id="lecturers-list" class="card-grid"></div>
+        <button class="text-button" data-back="1">العودة إلى المساقات</button>
+      </section>
+
+      <section id="day-stage" class="stage-content hidden">
+        <div id="days-list" class="card-grid"></div>
+        <button class="text-button" data-back="2">العودة إلى المحاضرين</button>
+      </section>
+
+      <section id="time-stage" class="stage-content hidden">
+        <div class="selection-summary" id="selection-summary"></div>
+        <div class="booking-layout">
+          <div class="slots-area">
+            <div class="legend">
+              <span><i class="available-dot"></i> متاح</span>
+              <span><i class="booked-dot"></i> محجوز</span>
+              <span><i class="break-dot"></i> استراحة</span>
+            </div>
+            <div id="slots-list" class="slots-grid"></div>
+          </div>
+
+          <form id="booking-form" class="booking-form hidden" novalidate>
+            <h3>بيانات الطالب</h3>
+            <p class="muted">أدخل بياناتك لتأكيد حجز الفترة المختارة.</p>
+            <div class="chosen-time" id="chosen-time"></div>
+
+            <label for="student-name">الاسم الكامل</label>
+            <input id="student-name" name="studentName" type="text" required minlength="3" maxlength="100"
+              pattern="[ء-يA-Za-z ]+" autocomplete="name" placeholder="مثال: أحمد محمد علي">
+            <small class="field-error" id="name-error"></small>
+
+            <label for="student-number">الرقم الجامعي</label>
+            <input id="student-number" name="studentNumber" type="text" required inputmode="numeric"
+              maxlength="8" minlength="8" pattern="[0-9]{8}" placeholder="20260001">
+            <small class="field-error" id="number-error"></small>
+
+            <label for="student-email">البريد الإلكتروني</label>
+            <input id="student-email" name="studentEmail" type="email" required maxlength="100"
+              autocomplete="email" placeholder="student@example.com">
+            <small class="field-error" id="email-error"></small>
+
+            <label for="project-title">عنوان المشروع</label>
+            <input id="project-title" name="projectTitle" type="text" required minlength="5" maxlength="100"
+              placeholder="اكتب عنوان مشروعك">
+            <small class="field-error" id="title-error"></small>
+
+            <button class="primary-button full-width" type="submit">تأكيد الحجز</button>
+          </form>
+        </div>
+        <button class="text-button" data-back="3">العودة إلى الأيام</button>
+      </section>
+    </section>
+
+    <section id="success-panel" class="success-panel hidden" aria-live="polite">
+      <div class="success-icon">✓</div>
+      <h2>تم تأكيد الحجز بنجاح</h2>
+      <p id="success-details"></p>
+      <button id="new-booking" class="primary-button">حجز موعد آخر</button>
+    </section>
+
+    <footer>
+      <p>مشروع مساق تصميم وإدارة مواقع الإنترنت 1</p>
+      <p>يتم حفظ الحجوزات على هذا المتصفح باستخدام التخزين المحلي.</p>
+    </footer>
+  </main>
+</body>
+</html>
